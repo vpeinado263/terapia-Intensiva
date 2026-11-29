@@ -6,7 +6,7 @@ export default function Navbar() {
       <div className="container mx-auto flex justify-between">
         <div className="text-2xl">
           <Link href="/">
-            Inicio
+            Atras
           </Link>
         </div>
       </div>

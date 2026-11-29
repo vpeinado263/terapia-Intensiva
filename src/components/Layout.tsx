@@ -6,7 +6,7 @@ export default function Layout({ children }) {
       <Navbar />
       <main>{children}</main>
       <footer className="bg-gray-800 text-white text-center p-4">
-        © 2024 Blog sobre Insumos en Terapia Intensiva
+        © 2024 Blog sobre Terapia Intensiva
       </footer>
     </div>
   );

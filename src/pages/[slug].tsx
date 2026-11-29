@@ -1,17 +1,29 @@
-// src/pages/[slug].js
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import { serialize } from 'next-mdx-remote/serialize';
 import { MDXRemote } from 'next-mdx-remote';
 import Layout from '../components/Layout';
+import { Post } from '../../utilities/types';
 
-export default function PostPage({ frontmatter, mdxSource }) {
+interface PostPageProps {
+  frontmatter: {
+    title: string;
+    date: string;
+    imageUrl: string;
+  };
+  mdxSource: any;
+}
+
+export default function PostPage({ frontmatter, mdxSource }: PostPageProps) {
   return (
     <Layout>
       <article className="prose lg:prose-xl">
         <h1>{frontmatter.title}</h1>
         <p>{frontmatter.date}</p>
+        {frontmatter.imageUrl && (
+          <img src={frontmatter.imageUrl} alt={frontmatter.title} style={{ width: '100%', marginBottom: '20px' }} />
+        )}
         <MDXRemote {...mdxSource} />
       </article>
     </Layout>
