@@ -2,7 +2,9 @@
   "name": "my-intensive-care-blog",
   "version": "0.1.0",
   "private": true,
-  "scripts": {
+  "engines": {
+    "node": "26.x"
+  },  "scripts": {
     "dev": "next dev --port 3002",
     "build": "next build",
     "start": "next start --port 3002",
