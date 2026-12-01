@@ -4,8 +4,11 @@ module.exports = {
       {
         source: '/blog/:slug*',
         destination: '/[slug]',
-      }
-    ]
+      },
+    ];
+  },
+  images: {
+    remotePatterns: [],
+    unoptimized: false,
   },
 };
-

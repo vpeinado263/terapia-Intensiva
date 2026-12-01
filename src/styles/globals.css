@@ -2,38 +2,139 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-    --rojo-rgb: 254, 0, 0 ; 
-    --naranja-rgb: 255, 102, 0;
-    --amarillo-rgb: 255, 255, 1;
-    --verde-rgb: 0, 128, 1;
-    --azul-rgb: 0, 0, 254;
-    --negro-rgb: 0, 0, 0;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --rojo-rgb: 254, 0, 0 ; 
-    --naranja-rgb: 255, 102, 0;
-    --amarillo-rgb: 255, 255, 1;
-    --verde-rgb: 0, 128, 1;
-    --azul-rgb: 0, 0, 254;
-    --negro-rgb: 0, 0, 0;
+    --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-jetbrains-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    @apply bg-icu-bg text-text-primary font-sans antialiased;
+    background-image: 
+      var(--tw-bg-opacity, 1),
+      radial-gradient(ellipse 80% 50% at 50% 0%, #121B2E 0%, #0B1220 60%, #050910 100%),
+      radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.06) 0%, transparent 70%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    @apply bg-icu-cyan/30 text-text-primary;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-icu-cyan ring-offset-2 ring-offset-icu-bg;
+  }
+
+  .skip-link {
+    @apply absolute -top-10 left-4 z-50 px-4 py-2 bg-icu-cyan text-text-onCyan font-medium rounded-md transition-transform;
+  }
+  .skip-link:focus {
+    @apply top-4;
   }
 }
 
-body {
-  color: rgb(var(--azul-rgb)); 
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    rgb(var(--verde-rgb))
-  );
+@layer components {
+  .prose-icu-content {
+    @apply prose prose-invert max-w-none;
+  }
+
+  .card-surface {
+    @apply bg-icu-surface border border-icu-border rounded-xl;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:border-icu-cyan/50 hover:shadow-glow-cyan;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-category-glosario {
+    @apply badge bg-icu-cyan/15 text-icu-cyan border border-icu-cyan/30;
+  }
+  .badge-category-registro {
+    @apply badge bg-icu-lime/15 text-icu-lime border border-icu-lime/30;
+  }
+  .badge-category-farmacologia {
+    @apply badge bg-icu-amber/15 text-icu-amber border border-icu-amber/30;
+  }
+  .badge-category-procedimientos {
+    @apply badge bg-sky-500/15 text-sky-400 border border-sky-500/30;
+  }
+  .badge-category-seguridad {
+    @apply badge bg-icu-crimson/15 text-icu-crimson border border-icu-crimson/30;
+  }
+
+  .badge-level-estudiante {
+    @apply badge bg-blue-500/15 text-blue-400 border border-blue-500/30;
+  }
+  .badge-level-colega {
+    @apply badge bg-purple-500/15 text-purple-400 border border-purple-500/30;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-icu-cyan text-text-onCyan font-medium rounded-lg transition-all duration-200 hover:bg-icu-cyan/90 hover:shadow-glow-cyan focus:outline-none focus:ring-2 focus:ring-icu-cyan focus:ring-offset-2 focus:ring-offset-icu-bg;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-icu-surface border border-icu-border text-text-primary font-medium rounded-lg transition-all duration-200 hover:border-icu-cyan/50 hover:bg-icu-surface/80 focus:outline-none focus:ring-2 focus:ring-icu-cyan focus:ring-offset-2 focus:ring-offset-icu-bg;
+  }
+
+  .pulse-line {
+    @apply relative overflow-hidden;
+  }
+  .pulse-line::after {
+    content: '';
+    @apply absolute top-1/2 left-0 h-px bg-gradient-to-r from-transparent via-icu-cyan to-transparent transform -translate-y-1/2 origin-left animate-pulse-line;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 bg-icu-surface border border-icu-border rounded-full text-sm font-medium text-text-primary transition-all duration-200 hover:border-icu-cyan/50 hover:bg-icu-surface/80 cursor-pointer;
+  }
+  .chip-active {
+    @apply border-icu-cyan bg-icu-cyan/10 text-icu-cyan;
+  }
+  .chip:focus-visible {
+    @apply ring-2 ring-icu-cyan ring-offset-2 ring-offset-icu-bg;
+  }
 }
 
 @layer utilities {
   .text-balance {
-    word-wrap: break-word; /* Permite romper palabras largas */
-    overflow-wrap: break-word; /* Otra opción para controlar el desbordamiento */
-  }  
+    text-wrap: balance;
+  }
+
+  .bg-icu-gradient {
+    background-image: 
+      radial-gradient(ellipse 80% 50% at 50% 0%, #121B2E 0%, #0B1220 60%, #050910 100%),
+      radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.06) 0%, transparent 70%);
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.15), 0 0 40px rgba(34, 211, 238, 0.1);
+  }
+
+  .animate-pulse-line-slow {
+    animation: pulse-line 4s ease-in-out infinite;
+  }
 }
